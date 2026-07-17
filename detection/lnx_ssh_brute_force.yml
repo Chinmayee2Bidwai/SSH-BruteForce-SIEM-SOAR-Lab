@@ -1,0 +1,23 @@
+title: SSH Brute Force Detection
+id: a7d2e411-1337-4b88-824a-7bc9b60b73c2
+status: experimental
+description: Detects high velocity of failed SSH login attempts indicating a potential brute force attack.
+author: Chinmayee Bidwai
+date: 2026/05/28
+references:
+    - https://attack.mitre.org/techniques/T1110/
+tags:
+    - attack.credential_access
+    - attack.t1110
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        _raw|contains: 'Failed password'
+    timeframe: 1m
+    condition: selection | count() > 5
+falsepositives:
+    - Automated administrative scripts
+    - User forgetting credentials
+level: high
